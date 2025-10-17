@@ -1,0 +1,199 @@
+import React from "react";
+
+// Landing page single-file React component for a Digital Marketing course
+// Usage: paste into your React project (Vite / Create React App). Tailwind CSS required.
+// Replace KIWIFY_CHECKOUT_URL with your actual Kiwify checkout link.
+
+export default function CursoMarketingDigitalLanding() {
+  const KIWIFY_CHECKOUT_URL = "https://kiwify.com.br/checkout/SEU_LINK_AQUI"; // REPLACE
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 antialiased">
+      <header className="bg-white shadow-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-pink-500 rounded-md flex items-center justify-center text-white font-bold">MD</div>
+            <div>
+              <h1 className="text-lg font-semibold">Curso Marketing Digital Prático</h1>
+              <p className="text-xs text-gray-500">Do zero às primeiras vendas</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#programa" className="hover:underline">Programa</a>
+            <a href="#precos" className="hover:underline">Preços</a>
+            <a href="#depoimentos" className="hover:underline">Depoimentos</a>
+            <a href="#faq" className="hover:underline">FAQ</a>
+            <a href={KIWIFY_CHECKOUT_URL} className="px-4 py-2 bg-indigo-600 text-white rounded-md shadow">Comprar</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        {/* HERO */}
+        <section className="max-w-6xl mx-auto px-6 py-16 grid gap-8 md:grid-cols-2 items-center">
+          <div>
+            <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight">Aprenda Marketing Digital que vende — passo a passo</h2>
+            <p className="mt-4 text-lg text-gray-600">Métodos práticos e aplicáveis para criar campanhas, construir audiência e gerar suas primeiras vendas usando tráfego orgânico e pago.</p>
+
+            <ul className="mt-6 grid gap-3">
+              <li className="flex items-start gap-3">
+                <span className="inline-block w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-semibold">1</span>
+                <span className="text-sm">Aulas gravadas + templates editáveis</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="inline-block w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-semibold">2</span>
+                <span className="text-sm">Planos de anúncios, copy e funil prontos</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="inline-block w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-semibold">3</span>
+                <span className="text-sm">Suporte em comunidade privada (opcional)</span>
+              </li>
+            </ul>
+
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <a href={KIWIFY_CHECKOUT_URL} className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-indigo-600 text-white font-semibold shadow">Quero me inscrever</a>
+              <a href="#programa" className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-gray-200">Ver programa</a>
+            </div>
+
+            <p className="mt-4 text-xs text-gray-500">Garantia de 7 dias — devolução total se não estiver satisfeito.</p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-lg p-6">
+            <div className="text-sm text-gray-500">Bônus de lançamento</div>
+            <h3 className="mt-2 font-bold text-xl">Pacote de Templates + 3 checklists</h3>
+            <ul className="mt-4 text-sm space-y-2">
+              <li>Template de página de vendas (Figma + HTML)</li>
+              <li>Modelos de anúncios para Facebook/Instagram</li>
+              <li>Checklist de otimização de funil</li>
+            </ul>
+            <div className="mt-6">
+              <div className="text-sm text-gray-500">Preço especial</div>
+              <div className="mt-1 text-3xl font-extrabold">R$ 297 <span className="text-base font-medium text-gray-500">à vista</span></div>
+              <a href={KIWIFY_CHECKOUT_URL} className="mt-4 inline-block w-full text-center px-4 py-3 bg-indigo-600 text-white rounded-md font-semibold">Garantir minha vaga</a>
+            </div>
+          </div>
+        </section>
+
+        {/* PROGRAMA */}
+        <section id="programa" className="max-w-6xl mx-auto px-6 py-16">
+          <h3 className="text-2xl font-bold">Programa do curso</h3>
+          <p className="text-gray-600 mt-2">8 módulos estruturados para levar você do básico à primeira venda escalável.</p>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {[
+              {title: 'Módulo 1', desc: 'Fundamentos do Marketing Digital: persona, oferta e produto'},
+              {title: 'Módulo 2', desc: 'Copywriting que converte: fórmula AIDA, provas e chamadas para ação'},
+              {title: 'Módulo 3', desc: 'Tráfego Orgânico: conteúdo para redes, SEO básico e estratégias de crescimento'},
+              {title: 'Módulo 4', desc: 'Tráfego Pago: estruturas de campanha, orçamento, criativos'},
+              {title: 'Módulo 5', desc: 'Funis de Venda: páginas, checkout e automações'},
+              {title: 'Módulo 6', desc: 'Email Marketing e Nutrição de Leads'},
+              {title: 'Módulo 7', desc: 'Análise de Dados e Otimização'},
+              {title: 'Módulo 8', desc: 'Escala e Estratégias Avançadas'},
+            ].map((m) => (
+              <article key={m.title} className="p-4 rounded-lg border border-gray-100 bg-white shadow-sm">
+                <h4 className="font-semibold">{m.title}</h4>
+                <p className="mt-2 text-sm text-gray-600">{m.desc}</p>
+                <ul className="mt-3 text-xs text-gray-500 space-y-1">
+                  <li>• Aulas em vídeo</li>
+                  <li>• Material de apoio</li>
+                  <li>• Exercícios práticos</li>
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* INSTRUTOR */}
+        <section className="bg-white border-t border-b border-gray-100">
+          <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center gap-8">
+            <img src="https://via.placeholder.com/220x220.png?text=Instrutor" alt="Instrutor" className="w-44 h-44 rounded-full object-cover shadow-md" />
+            <div>
+              <h3 className="text-xl font-bold">Sobre o instrutor</h3>
+              <p className="mt-2 text-gray-600">João Silva — especialista em marketing digital com 7+ anos de experiência. Já gerou mais de R$ 2M em vendas para clientes e criou campanhas para marcas de diversos segmentos.</p>
+              <p className="mt-3 text-sm text-gray-500">Formato: aulas gravadas + lives mensais de acompanhamento.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* DEPOIMENTOS */}
+        <section id="depoimentos" className="max-w-6xl mx-auto px-6 py-16">
+          <h3 className="text-2xl font-bold">O que alunos dizem</h3>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {[1,2,3].map((i)=> (
+              <figure key={i} className="p-4 rounded-lg bg-white shadow-sm">
+                <blockquote className="text-sm text-gray-700">"Curso direto ao ponto — já recuperei o investimento no primeiro mês."</blockquote>
+                <figcaption className="mt-3 text-xs text-gray-500">— Maria, empreendedora</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* PREÇOS */}
+        <section id="precos" className="max-w-6xl mx-auto px-6 py-16">
+          <h3 className="text-2xl font-bold">Planos</h3>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="p-6 rounded-lg bg-white border shadow-sm">
+              <div className="text-sm text-gray-500">Essencial</div>
+              <div className="mt-2 text-2xl font-bold">R$ 197</div>
+              <p className="mt-3 text-sm text-gray-600">Acesso às aulas gravadas e material.</p>
+              <a href={KIWIFY_CHECKOUT_URL} className="mt-6 inline-block px-4 py-2 rounded bg-indigo-600 text-white font-semibold">Comprar</a>
+            </div>
+
+            <div className="p-6 rounded-lg bg-white border-2 border-indigo-600 shadow-lg">
+              <div className="text-sm text-indigo-600 font-semibold">Mais popular</div>
+              <div className="mt-2 text-2xl font-bold">R$ 297</div>
+              <p className="mt-3 text-sm text-gray-600">Aulas + Templates + Grupo exclusivo.</p>
+              <a href={KIWIFY_CHECKOUT_URL} className="mt-6 inline-block px-4 py-2 rounded bg-indigo-600 text-white font-semibold">Comprar</a>
+            </div>
+
+            <div className="p-6 rounded-lg bg-white border shadow-sm">
+              <div className="text-sm text-gray-500">Premium</div>
+              <div className="mt-2 text-2xl font-bold">R$ 597</div>
+              <p className="mt-3 text-sm text-gray-600">Mentoria em grupo por 2 meses + revisão de campanhas.</p>
+              <a href={KIWIFY_CHECKOUT_URL} className="mt-6 inline-block px-4 py-2 rounded bg-indigo-600 text-white font-semibold">Comprar</a>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="max-w-6xl mx-auto px-6 py-16">
+          <h3 className="text-2xl font-bold">Perguntas frequentes</h3>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <details className="p-4 bg-white rounded-lg shadow-sm">
+              <summary className="font-semibold">Quanto tempo tenho acesso?</summary>
+              <p className="mt-2 text-sm text-gray-600">Acesso vitalício às aulas gravadas e materiais, atualizações inclusas.</p>
+            </details>
+            <details className="p-4 bg-white rounded-lg shadow-sm">
+              <summary className="font-semibold">Preciso ter experiência prévia?</summary>
+              <p className="mt-2 text-sm text-gray-600">Não. Começamos do básico e avançamos para estratégias práticas.</p>
+            </details>
+            <details className="p-4 bg-white rounded-lg shadow-sm">
+              <summary className="font-semibold">Há garantia?</summary>
+              <p className="mt-2 text-sm text-gray-600">Sim — garantia de 7 dias para reembolso.</p>
+            </details>
+            <details className="p-4 bg-white rounded-lg shadow-sm">
+              <summary className="font-semibold">Como faço o pagamento?</summary>
+              <p className="mt-2 text-sm text-gray-600">O pagamento é realizado via Kiwify (cartão, boleto e parcelamento quando disponível).</p>
+            </details>
+          </div>
+        </section>
+
+        <section className="max-w-6xl mx-auto px-6 py-12 text-center">
+          <h3 className="text-xl font-bold">Pronto para transformar seu negócio?</h3>
+          <a href={KIWIFY_CHECKOUT_URL} className="mt-6 inline-block px-8 py-3 bg-indigo-600 text-white rounded-md font-semibold">Comprar agora</a>
+          <p className="mt-3 text-sm text-gray-500">Parcelamento disponível via Kiwify quando aplicável.</p>
+        </section>
+      </main>
+
+      <footer className="bg-white border-t mt-12">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+          <div>© {new Date().getFullYear()} Curso Marketing Digital Prático</div>
+          <div className="flex gap-4">
+            <a href="#" className="hover:underline">Termos</a>
+            <a href="#" className="hover:underline">Privacidade</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
